@@ -14,7 +14,7 @@
         "references/websockets.md"
       ],
       "trackingRef": "main",
-      "pinnedRef": "cde357ff31d46c7aeb34c3a1994cf5dd4b84475d",
+      "pinnedRef": "b60034a45bcd01953c83321204610341eeb34769",
       "computedHash": "deab91b5c6248a601a60ab2454795762403dcd3d75ab2cd723bc580be82438f3"
     },
     "better-auth-best-practices": {
@@ -44,7 +44,7 @@
         "references/packaged-components.md"
       ],
       "trackingRef": "main",
-      "pinnedRef": "0aa10576821c6928f6a0f498c087af4ee231536e",
+      "pinnedRef": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
       "computedHash": "384ff94842bd6041e78aff2cd1563eef8f1384a56bf9b1bfc3ee572357a17253"
     },
     "create-auth-skill": {
@@ -68,7 +68,7 @@
       "sourceType": "github",
       "skillPath": "skills/frontend-design/SKILL.md",
       "trackingRef": "main",
-      "pinnedRef": "34040c9c568585f6929bedeaad110ad08f079624",
+      "pinnedRef": "719bc4d770751e89b8937629f83a2f87bcdef070",
       "computedHash": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
     },
     "organization-best-practices": {
@@ -84,7 +84,7 @@
       "sourceType": "github",
       "skillPath": "packages/react-router/skills/react-router/SKILL.md",
       "trackingRef": "main",
-      "pinnedRef": "f723f3b8be0699746e6e3192a16e3a8aaf3ce121",
+      "pinnedRef": "7e9e87caaaa1ca08d257f378a6b7d48dd25ad3ae",
       "computedHash": "864c4c444ab3a1a6e03ea51513f5f1a6939dcc964abf535ae75517efb1213514"
     },
     "tanstack-react-start": {
@@ -107,7 +107,7 @@
         "server-components/examples/06-low-level-flight-api-route.tsx"
       ],
       "trackingRef": "main",
-      "pinnedRef": "f723f3b8be0699746e6e3192a16e3a8aaf3ce121",
+      "pinnedRef": "7e9e87caaaa1ca08d257f378a6b7d48dd25ad3ae",
       "computedHash": "bc211960a09af5e79f74d260e5b89b34133fd52d1f108c33a9aba7c68d5f2bff"
     },
     "tanstack-router-core": {
@@ -127,15 +127,15 @@
         "type-safety/SKILL.md"
       ],
       "trackingRef": "main",
-      "pinnedRef": "f723f3b8be0699746e6e3192a16e3a8aaf3ce121",
-      "computedHash": "5661edf4eab1eff0fa4cdf465c84f50de57d77881ffeeef8fa78fff2464216fb"
+      "pinnedRef": "7e9e87caaaa1ca08d257f378a6b7d48dd25ad3ae",
+      "computedHash": "addf313f5d415260d776668124db7f760439609500edf62db4733a777fb88773"
     },
     "tanstack-router-query": {
       "source": "TanStack/router",
       "sourceType": "github",
       "skillPath": "packages/react-router/skills/compositions/router-query/SKILL.md",
       "trackingRef": "main",
-      "pinnedRef": "f723f3b8be0699746e6e3192a16e3a8aaf3ce121",
+      "pinnedRef": "7e9e87caaaa1ca08d257f378a6b7d48dd25ad3ae",
       "computedHash": "b866bed6c12157ac1e5acc75f3d9628598367900a48544eb82e4c15dab2d4dab"
     },
     "tanstack-start-core": {
@@ -151,7 +151,7 @@
         "server-routes/SKILL.md"
       ],
       "trackingRef": "main",
-      "pinnedRef": "f723f3b8be0699746e6e3192a16e3a8aaf3ce121",
+      "pinnedRef": "7e9e87caaaa1ca08d257f378a6b7d48dd25ad3ae",
       "computedHash": "40c99a844a9d99b5c6d48a8e0cde69c23469875b70edecdb0fdaaa06318350dd"
     },
     "two-factor-authentication-best-practices": {
