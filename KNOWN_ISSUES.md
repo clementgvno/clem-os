@@ -1004,6 +1004,16 @@ exception to "never edit `convex/_generated/*`" — say so in the PR.
   clears the other fact: `setStock` clears the day before's `sold`, `setSold`
   clears the next morning's `fixStock`, and refuses (`next_pmp_fixed`) when
   that reading carries a PMP correction rather than drop it.
+- **The one exception: a stock correction keeps both facts, and shows the
+  gap.** When the computed stock drifts from the tank, "Correct stock / PMP"
+  calls `setStock` with `keepSold`: D+1 reopens at the typed stock while D's
+  sales and margin stand. Typing the same figure in the gauge field would
+  book the whole drift as sales. No flag is stored: `sold` on D plus
+  `fixStock` on D+1 *is* the correction, which the engine reports as
+  `stockGap` (day tag, month detail, export), so nothing vanishes silently.
+  It has no margin or cost effect. D's sales can still be edited but not
+  cleared (`stock_corrected`), or the gap would turn into sales; D's sales
+  must be known first (`sold_unknown`).
 - **A morning stock above yesterday's available is refused**
   (`stock_exceeds_available`): it means a forgotten delivery. If a later edit
   makes a derived volume negative anyway, the row is flagged `negativeSold`

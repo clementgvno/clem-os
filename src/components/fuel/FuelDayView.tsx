@@ -315,7 +315,8 @@ function DayRow({
 
   // --- Stock this morning -------------------------------------------------
   // Read on the gauge every morning. The PMP is typed only to start, or to
-  // correct it; otherwise it carries over.
+  // correct it; otherwise it carries over. A stock typed in the correction form
+  // (unlike the gauge field) leaves yesterday's sales alone.
   const isStart = ledger[0]?.date === date
   let stockCell: ReactNode
   if (ahead && !row) {
@@ -328,6 +329,11 @@ function DayRow({
             {t('start.label')}
           </p>
         )}
+        {row && !isStart && (
+          <p className="text-muted-foreground mb-1 text-xs">
+            {t('stock.fixHint')}
+          </p>
+        )}
         <LitersPriceForm
           idPrefix={id('stock')}
           initialLiters={
@@ -337,7 +343,17 @@ function DayRow({
           priceLabel={t('placeholders.pmp')}
           submitLabel={t('actions.ok')}
           onSubmit={async (stock, pmp) => {
-            await actions.setStock(product, date, stock, pmp)
+            const stockChanged = stock !== row?.openStock
+            const pmpChanged = pmp !== row?.openPmp
+            if (stockChanged || pmpChanged) {
+              await actions.setStock(
+                product,
+                date,
+                stock,
+                pmpChanged ? pmp : undefined,
+                row !== null && stockChanged,
+              )
+            }
             setFixing(false)
           }}
           onCancel={row ? () => setFixing(false) : undefined}
@@ -384,7 +400,9 @@ function DayRow({
             }
             validate={(v) =>
               checks.liters(v) ??
-              (yRow?.available != null && v > yRow.available
+              (row.stockGap === null &&
+              yRow?.available != null &&
+              v > yRow.available
                 ? t('validation.stockExceeds', {
                     liters: fmt.liters(yRow.available),
                   })
@@ -404,13 +422,29 @@ function DayRow({
               {t('stock.pmpFixed')}
             </span>
           )}
+          {row.stockGap !== null && (
+            <span className="bg-muted inline-flex items-center rounded-full border pl-1.5 text-[11px]">
+              {t('stock.corrected', { gap: fmt.signedLiters(row.stockGap) })}
+              <button
+                type="button"
+                aria-label={t('stock.undoCorrection')}
+                title={t('stock.undoCorrection')}
+                onClick={() =>
+                  void actions.setStock(product, date, null).catch(() => {})
+                }
+                className="hover:bg-accent hover:text-foreground ml-0.5 grid size-5 place-items-center rounded-full"
+              >
+                <X className="size-3" />
+              </button>
+            </span>
+          )}
           {!ahead && (
             <button
               type="button"
               className={LINK}
               onClick={() => setFixing(true)}
             >
-              {t('stock.fixPmp')}
+              {t('stock.fix')}
             </button>
           )}
         </div>

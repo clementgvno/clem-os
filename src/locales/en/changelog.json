@@ -5,6 +5,10 @@
   "subtitle": "The latest improvements to the app.",
   "seeAll": "See all updates",
   "entries": {
+    "fuel-stock-correction": {
+      "title": "Fuel: correct the stock without touching sales",
+      "body": "The stock on screen doesn't match the tank? \"Correct stock / PMP\" sets the right figure, up or down, without changing the day before's sales or margin. The gap stays visible next to the stock, in the monthly summary and in the Excel export, and the correction can be undone in one click."
+    },
     "fuel-home": {
       "title": "Fuel: your home page",
       "body": "Workspaces that use the Fuel tool now open straight on it. The dashboard, which only showed demo figures and member counts, is gone from their menu."

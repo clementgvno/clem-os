@@ -10,7 +10,9 @@
  * here on every read, so correcting a past day propagates to every later day.
  * Each day-to-day boundary is settled by one of two facts: D+1's morning stock
  * (D's volume sold = D's stock + D's deliveries − D+1's stock), or D's volume
- * sold (D+1's stock = D's stock + D's deliveries − D's volume sold).
+ * sold (D+1's stock = D's stock + D's deliveries − D's volume sold). Both at
+ * once is a stock correction: the sales stand, the ledger reopens at the
+ * corrected stock, and the difference is reported as `stockGap`.
  *
  * Integers only. Units:
  *   liters      integer L
@@ -63,6 +65,11 @@ export type FuelRow = {
   entry: FuelEntry | null
   /** The morning stock was typed (`fixStock`), not computed from the day before. */
   fixed: boolean
+  /**
+   * Stock correction: typed stock − the one computed from the day before's
+   * typed sales. Null when this morning's stock is not a correction.
+   */
+  stockGap: number | null
   /** Stock in the tank this morning; null when nobody typed it and it can't be computed. */
   openStock: number | null
   openPmp: number | null
@@ -181,6 +188,7 @@ export function computeLedger(
   let stock: number | null = null
   let pmp: number | null = null
   let price: number | null = null
+  let soldTyped = false
   for (let date = start; date <= end; date = addDays(date, 1)) {
     const entry = byDate.get(date) ?? null
     const fixStock = entry?.fixStock
@@ -228,6 +236,7 @@ export function computeLedger(
       date,
       entry,
       fixed,
+      stockGap: fixed && soldTyped && stock !== null ? fixStock - stock : null,
       openStock,
       openPmp,
       deliveredLiters,
@@ -249,6 +258,7 @@ export function computeLedger(
     stock = closeStock
     pmp = dayPmp
     price = dayPrice
+    soldTyped = entry?.sold !== undefined
   }
   return rows
 }

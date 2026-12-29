@@ -267,6 +267,11 @@ function DaysTable({
               )}
             >
               {r.openStock === null ? dash : fmt.liters(r.openStock)}
+              {r.stockGap ? (
+                <div className="text-muted-foreground">
+                  {t('stock.corrected', { gap: fmt.signedLiters(r.stockGap) })}
+                </div>
+              ) : null}
             </TableCell>
             <TableCell className="text-right">
               {r.deliveredLiters ? fmt.liters(r.deliveredLiters) : dash}

@@ -42,6 +42,7 @@ export function makeFormatters(locale: string) {
 
   return {
     liters: (l: number) => f0.format(l),
+    signedLiters: (l: number) => sign(l) + f0.format(Math.abs(l)),
     unit: (p4: number) => f4.format(p4 / 10_000),
     pump: (p3: number) => f3.format(p3 / 1_000),
     signedUnit: (p4: number) => sign(p4) + f4.format(Math.abs(p4) / 10_000),

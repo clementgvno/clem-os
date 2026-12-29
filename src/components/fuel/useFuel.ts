@@ -89,13 +89,17 @@ export function useFuelActions(orgId: Id<'organizations'>) {
         liters: number,
         price: number,
       ) => run(removeDelivery({ ...day(product, date), index, liters, price })),
-      /** Morning stock; with `pmp`, the starting stock or a PMP correction. */
+      /**
+       * Morning stock; with `pmp`, the starting stock or a PMP correction; with
+       * `keepSold`, a stock correction that leaves yesterday's sales alone.
+       */
       setStock: (
         product: FuelProduct,
         date: string,
         stock: number | null,
         pmp?: number,
-      ) => run(setStock({ ...day(product, date), stock, pmp })),
+        keepSold?: boolean,
+      ) => run(setStock({ ...day(product, date), stock, pmp, keepSold })),
       /** Volume sold that day, read on the pump counter. */
       setSold: (product: FuelProduct, date: string, sold: number | null) =>
         run(setSold({ ...day(product, date), sold })),
