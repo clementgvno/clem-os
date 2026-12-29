@@ -400,9 +400,7 @@ function DayRow({
             }
             validate={(v) =>
               checks.liters(v) ??
-              (row.stockGap === null &&
-              yRow?.available != null &&
-              v > yRow.available
+              (!row.corrected && yRow?.available != null && v > yRow.available
                 ? t('validation.stockExceeds', {
                     liters: fmt.liters(yRow.available),
                   })
@@ -422,9 +420,11 @@ function DayRow({
               {t('stock.pmpFixed')}
             </span>
           )}
-          {row.stockGap !== null && (
+          {row.corrected && (
             <span className="bg-muted inline-flex items-center rounded-full border pl-1.5 text-[11px]">
-              {t('stock.corrected', { gap: fmt.signedLiters(row.stockGap) })}
+              {row.stockGap === null
+                ? t('stock.correctedNoGap')
+                : t('stock.corrected', { gap: fmt.signedLiters(row.stockGap) })}
               <button
                 type="button"
                 aria-label={t('stock.undoCorrection')}

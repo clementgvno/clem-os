@@ -107,6 +107,8 @@ export default defineSchema({
     deliveries: v.array(v.object({ liters: v.number(), price: v.number() })),
     fixStock: v.optional(v.number()),
     fixPmp: v.optional(v.number()),
+    // `fixStock` is a correction: it doesn't settle the day before's sales.
+    stockOnly: v.optional(v.boolean()),
     // The missing-stock warning for this morning was dismissed: nobody will
     // ever fill it in. Never read by the engine, changes no figure.
     gapIgnored: v.optional(v.boolean()),

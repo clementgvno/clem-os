@@ -41,6 +41,7 @@
     "fix": "Correct stock / PMP",
     "fixHint": "Corrects the stock without touching yesterday's sales.",
     "corrected": "Corrected {{gap}} L",
+    "correctedNoGap": "Corrected",
     "undoCorrection": "Undo the correction",
     "pmpFixed": "PMP corrected",
     "negative": "Negative stock"
@@ -138,8 +139,6 @@
     "generic": "Could not save",
     "module_disabled": "The Fuel tool is switched off for this organization",
     "sold_exceeds_available": "More than the stock available that day: add the missing delivery first",
-    "next_pmp_fixed": "The next morning has a corrected avg. cost: change it in Gauge stock mode",
-    "sold_unknown": "Yesterday's sales are unknown: enter them first in Sales mode, then correct the stock",
-    "stock_corrected": "The next morning's stock was corrected: undo that correction first"
+    "next_pmp_fixed": "The next morning has a corrected avg. cost: change it in Gauge stock mode"
   }
 }

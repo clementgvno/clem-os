@@ -10,9 +10,10 @@
  * here on every read, so correcting a past day propagates to every later day.
  * Each day-to-day boundary is settled by one of two facts: D+1's morning stock
  * (D's volume sold = D's stock + D's deliveries − D+1's stock), or D's volume
- * sold (D+1's stock = D's stock + D's deliveries − D's volume sold). Both at
- * once is a stock correction: the sales stand, the ledger reopens at the
- * corrected stock, and the difference is reported as `stockGap`.
+ * sold (D+1's stock = D's stock + D's deliveries − D's volume sold). A stock
+ * correction (`stockOnly`, or both facts at once) settles nothing: the sales
+ * stand, known or not, the ledger reopens at the corrected stock, and the
+ * difference, once the sales are known, is reported as `stockGap`.
  *
  * Integers only. Units:
  *   liters      integer L
@@ -58,6 +59,8 @@ export type FuelEntry = {
   fixStock?: number
   /** PMP this morning: the starting one, or a correction. Needs `fixStock`. */
   fixPmp?: number
+  /** `fixStock` is a correction: it says nothing about the day before's sales. */
+  stockOnly?: boolean
 }
 
 export type FuelRow = {
@@ -65,9 +68,11 @@ export type FuelRow = {
   entry: FuelEntry | null
   /** The morning stock was typed (`fixStock`), not computed from the day before. */
   fixed: boolean
+  /** This morning's stock is a correction, which leaves the day before's sales alone. */
+  corrected: boolean
   /**
-   * Stock correction: typed stock − the one computed from the day before's
-   * typed sales. Null when this morning's stock is not a correction.
+   * Corrected stock − the one computed from the day before's sales. Null when
+   * it is not a correction, or when those sales are unknown.
    */
   stockGap: number | null
   /** Stock in the tank this morning; null when nobody typed it and it can't be computed. */
@@ -220,7 +225,8 @@ export function computeLedger(
     const dayPrice: number | null = entry?.price ?? price
     const priceHt = dayPrice === null ? null : priceExclVat(dayPrice)
     const margin = priceHt === null || dayPmp === null ? null : priceHt - dayPmp
-    const nextStock = byDate.get(addDays(date, 1))?.fixStock
+    const next = byDate.get(addDays(date, 1))
+    const nextStock = next?.stockOnly ? undefined : next?.fixStock
     const sold: number | null =
       entry?.sold ??
       (available === null || nextStock === undefined
@@ -232,11 +238,15 @@ export function computeLedger(
     const closeStock: number | null =
       available === null || sold === null ? null : available - sold
 
+    const corrected =
+      fixed && (entry?.stockOnly === true || (soldTyped && stock !== null))
+
     rows.push({
       date,
       entry,
       fixed,
-      stockGap: fixed && soldTyped && stock !== null ? fixStock - stock : null,
+      corrected,
+      stockGap: corrected && stock !== null ? fixStock - stock : null,
       openStock,
       openPmp,
       deliveredLiters,
