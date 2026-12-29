@@ -5,6 +5,10 @@
   "subtitle": "Les dernières améliorations de l'application.",
   "seeAll": "Voir toutes les nouveautés",
   "entries": {
+    "fuel-home": {
+      "title": "Carburant : votre page d'accueil",
+      "body": "Les espaces qui utilisent l'outil Carburant s'ouvrent directement dessus. Le tableau de bord, qui n'affichait que des chiffres de démonstration et le nombre de membres, y disparaît du menu."
+    },
     "fuel-ignore-gaps": {
       "title": "Carburant : masquer une alerte de stock manquant",
       "body": "Les jours que personne ne remplira (des vacances, par exemple) peuvent être retirés du bandeau « Stock manquant », un par un ou tous d'un coup. Aucun chiffre ne change : ces jours restent simplement hors des totaux, et tout nouvel oubli s'affiche toujours."

@@ -5,6 +5,10 @@
   "subtitle": "The latest improvements to the app.",
   "seeAll": "See all updates",
   "entries": {
+    "fuel-home": {
+      "title": "Fuel: your home page",
+      "body": "Workspaces that use the Fuel tool now open straight on it. The dashboard, which only showed demo figures and member counts, is gone from their menu."
+    },
     "fuel-ignore-gaps": {
       "title": "Fuel: dismiss a missing-stock warning",
       "body": "Days nobody will ever fill in (a holiday, say) can be dismissed from the \"Missing stock\" banner, one by one or all at once. Nothing is recalculated: those days simply stay out of the totals, and any new gap still shows up."
