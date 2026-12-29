@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 // Display helpers for the fuel module. Values arrive as the integers of
@@ -9,6 +9,27 @@ export function localToday(): string {
   const d = new Date()
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+/**
+ * The station's calendar day, kept current: a tab left open overnight would
+ * otherwise still be on the day before, and save the morning's figures there.
+ */
+export function useToday(): string {
+  const [today, setToday] = useState(localToday)
+  useEffect(() => {
+    const refresh = () => setToday(localToday())
+    // Timers are paused while the computer sleeps: also check on the way back.
+    const timer = setInterval(refresh, 60_000)
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      clearInterval(timer)
+      window.removeEventListener('focus', refresh)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [])
+  return today
 }
 
 function utcDate(iso: string): Date {

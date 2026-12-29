@@ -2,6 +2,7 @@
 // user-facing copy lives in the `changelog` i18n namespace, keyed by `id` —
 // add the entry here AND in src/locales/{en,fr}/changelog.json.
 export const CHANGELOG_ENTRIES = [
+  { id: 'fuel-day-rollover', date: '2026-12-29' },
   { id: 'fuel-stock-correction', date: '2026-12-29' },
   { id: 'fuel-home', date: '2026-12-29' },
   { id: 'fuel-ignore-gaps', date: '2026-11-06' },

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useConvexQuery } from '@convex-dev/react-query'
 import { useTranslation } from 'react-i18next'
@@ -15,7 +15,7 @@ import { Skeleton } from '~/components/ui/skeleton'
 import { Tabs, TabsList, TabsTrigger } from '~/components/ui/tabs'
 import { FuelDayView } from '~/components/fuel/FuelDayView'
 import { FuelMonthView } from '~/components/fuel/FuelMonthView'
-import { localToday, useFormatters } from '~/components/fuel/format'
+import { useFormatters, useToday } from '~/components/fuel/format'
 import { useFuelActions, useFuelData } from '~/components/fuel/useFuel'
 
 const searchSchema = z.object({
@@ -67,7 +67,7 @@ function FuelScreen({ orgId }: { orgId: Id<'organizations'> }) {
   const search = Route.useSearch()
   const navigate = Route.useNavigate()
   // The station's calendar day, from the browser clock (not the server's UTC).
-  const [today] = useState(localToday)
+  const today = useToday()
 
   // Days ahead only hold deliveries already ordered.
   const lastDay = addDays(today, FUEL_LIMITS.maxDaysAhead)
