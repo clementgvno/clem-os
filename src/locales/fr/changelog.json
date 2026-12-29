@@ -5,6 +5,14 @@
   "subtitle": "Les dernières améliorations de l'application.",
   "seeAll": "Voir toutes les nouveautés",
   "entries": {
+    "fuel-day-rollover": {
+      "title": "Carburant : toujours au bon jour",
+      "body": "Si la page reste ouverte toute la nuit, elle passe d'elle-même au nouveau jour. Plus besoin de la recharger le matin avant de saisir vos chiffres."
+    },
+    "fuel-stock-correction": {
+      "title": "Carburant : corriger le stock sans toucher aux ventes",
+      "body": "Le stock affiché ne correspond pas à la cuve ? « Corriger stock / PMP » remet le bon chiffre, à la hausse comme à la baisse, sans changer les ventes ni la marge de la veille. L'écart reste affiché à côté du stock, dans le récap du mois et dans l'export Excel, et la correction s'annule d'un clic."
+    },
     "fuel-home": {
       "title": "Carburant : votre page d'accueil",
       "body": "Les espaces qui utilisent l'outil Carburant s'ouvrent directement dessus. Le tableau de bord, qui n'affichait que des chiffres de démonstration et le nombre de membres, y disparaît du menu."

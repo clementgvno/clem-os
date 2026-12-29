@@ -206,14 +206,19 @@ export const removeDelivery = mutation({
  * Stock read on the tank gauge this morning; it settles the day before's
  * volume sold. With `pmp`: the starting stock, or a PMP correction. `null`
  * clears the reading (and its PMP), except on the starting day.
+ *
+ * With `keepSold`, a stock correction: the day before's volume sold is left as
+ * it is instead of absorbing the difference (see `stockGap`). A corrected
+ * stock stays a correction until it is cleared.
  */
 export const setStock = mutation({
   args: {
     ...dayArgs,
     stock: v.union(v.number(), v.null()),
     pmp: v.optional(v.number()),
+    keepSold: v.optional(v.boolean()),
   },
-  handler: async (ctx, { stock, pmp, ...key }) => {
+  handler: async (ctx, { stock, pmp, keepSold, ...key }) => {
     const { user } = await requireOrgMember(ctx, key.orgId)
     await requireOrgModule(ctx, key.orgId, 'fuel')
     checkDate(key.date)
@@ -239,10 +244,14 @@ export const setStock = mutation({
       requireRow(history, key.date)
     }
     const yesterday = addDays(key.date, -1)
-    const yRow = computeLedger(history.map(toEntry), key.date).find(
-      (r) => r.date === yesterday,
-    )
-    if (yRow?.available != null && stock > yRow.available) {
+    const rows = computeLedger(history.map(toEntry), key.date)
+    const yRow = rows.find((r) => r.date === yesterday)
+    const corrected = rows.find((r) => r.date === key.date)?.stockGap != null
+    const correcting = yRow?.available != null && (corrected || keepSold)
+    if (correcting && (yRow.sold === null || yRow.negativeSold)) {
+      throw new ConvexError('sold_unknown')
+    }
+    if (!correcting && yRow?.available != null && stock > yRow.available) {
       throw new ConvexError('stock_exceeds_available')
     }
 
@@ -251,14 +260,16 @@ export const setStock = mutation({
       fixStock: stock,
       fixPmp: pmp ?? day.fixPmp,
     }))
-    // A volume typed on the pump counter would hide the derived one.
-    if (history.find((d) => d.date === yesterday)?.sold !== undefined) {
+    // A correction pins the volume sold, even one derived so far. Otherwise a
+    // volume typed on the pump counter would hide the derived one.
+    const ySold = correcting ? (yRow.sold ?? undefined) : undefined
+    if (history.find((d) => d.date === yesterday)?.sold !== ySold) {
       await writeDay(
         ctx,
         { ...key, date: yesterday },
         history,
         user._id,
-        (day) => ({ ...day, sold: undefined }),
+        (day) => ({ ...day, sold: ySold }),
       )
     }
     return null
@@ -269,7 +280,8 @@ export const setStock = mutation({
  * Volume sold that day, read on the pump counter: the alternative to the next
  * morning's gauge reading. One fact settles each day-to-day boundary, so this
  * clears the next morning's reading (its stock is then computed), exactly as
- * `setStock` clears the day before's volume. `null` clears the volume.
+ * `setStock` clears the day before's volume. Except a corrected stock, which
+ * stands whatever was sold. `null` clears the volume.
  */
 export const setSold = mutation({
   args: { ...dayArgs, sold: v.union(v.number(), v.null()) },
@@ -288,7 +300,13 @@ export const setSold = mutation({
     }
     const tomorrow = addDays(key.date, 1)
     const next = history.find((d) => d.date === tomorrow)
-    if (sold !== null && next?.fixStock !== undefined) {
+    const nextCorrected =
+      computeLedger(history.map(toEntry), tomorrow).find(
+        (r) => r.date === tomorrow,
+      )?.stockGap != null
+    // Without a volume, the corrected gap would be counted as sales.
+    if (sold === null && nextCorrected) throw new ConvexError('stock_corrected')
+    if (sold !== null && next?.fixStock !== undefined && !nextCorrected) {
       // A PMP correction rides on that reading: dropping it would lose it.
       if (next.fixPmp !== undefined) throw new ConvexError('next_pmp_fixed')
       await writeDay(

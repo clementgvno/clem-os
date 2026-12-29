@@ -83,11 +83,14 @@ export async function exportMonthXlsx({
 
   const productSheets = withData.map((p) => ({
     sheet: t(`products.${p.product}`),
-    columns: [12, 12, 10, 10, 11, 10, 11, 12, 18].map((width) => ({ width })),
+    columns: [12, 12, 14, 10, 10, 11, 10, 11, 12, 18].map((width) => ({
+      width,
+    })),
     data: [
       [
         t('month.day'),
         `${t('month.stock')} (L)`,
+        `${t('month.stockGap')} (L)`,
         `${t('month.delivered')} (L)`,
         t('month.pmp'),
         t('month.price'),
@@ -100,6 +103,7 @@ export async function exportMonthXlsx({
         (r): Array<Cell> => [
           text(fmt.numericDay(r.date)),
           num(r.openStock, LITERS),
+          num(r.stockGap || null, LITERS),
           num(r.deliveredLiters || null, LITERS),
           num(r.pmp === null ? null : r.pmp / 10_000, UNIT),
           num(r.price === null ? null : r.price / 1_000, PUMP),
