@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Navigate, createFileRoute } from '@tanstack/react-router'
 import { useConvexQuery } from '@convex-dev/react-query'
 import { DollarSign, Mail, Package, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -13,7 +13,7 @@ import { RoleBreakdownChart } from '~/components/dashboard/RoleBreakdownChart'
 import { RecentItemsCard } from '~/components/dashboard/RecentItemsCard'
 
 export const Route = createFileRoute('/app/$orgSlug/')({
-  component: OrgDashboard,
+  component: OrgHome,
   head: () => ({
     meta: [
       {
@@ -22,6 +22,20 @@ export const Route = createFileRoute('/app/$orgSlug/')({
     ],
   }),
 })
+
+// Orgs with the Fuel tool land on it directly: they have no dashboard (its nav
+// link is hidden too, see `replacedBy` in nav.ts).
+function OrgHome() {
+  const { orgSlug } = Route.useParams()
+  const me = useConvexQuery(api.users.me)
+  if (me?.kind !== 'ready') return null
+  const myOrg = me.orgs.find((o) => o.slug === orgSlug)
+  return myOrg?.enabledModules.includes('fuel') ? (
+    <Navigate to="/app/$orgSlug/fuel" params={{ orgSlug }} replace />
+  ) : (
+    <OrgDashboard />
+  )
+}
 
 function OrgDashboard() {
   const { t } = useTranslation(['dashboard', 'common'])

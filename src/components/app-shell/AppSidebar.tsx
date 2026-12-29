@@ -97,7 +97,8 @@ export function AppSidebar({
           const visibleItems = group.items.filter(
             (item) =>
               (!item.adminOnly || isAdmin) &&
-              (!item.module || enabledModules.includes(item.module)),
+              (!item.module || enabledModules.includes(item.module)) &&
+              !(item.replacedBy && enabledModules.includes(item.replacedBy)),
           )
           if (visibleItems.length === 0) return null
           return (

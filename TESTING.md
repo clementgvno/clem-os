@@ -97,7 +97,7 @@ request it. Architecture details: `KNOWN_ISSUES.md` § "i18n (react-i18next) SSR
 
 ## Level 2 — App shell UI (10 min)
 
-Logged in as Alice on `/app/acme/`.
+Logged in as Alice on `/app/acme/`, Fuel tool **off** (with it on, there is no dashboard, cf. F14).
 
 | #    | Step                                                          | Expected result                                                   |
 | ---- | ------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -202,6 +202,7 @@ Prerequisite: the Items tool is enabled on Acme (`/app/admin`, cf. SA6).
 | F11 | Month view → expand a product → "Export to Excel"           | Totals weighted by volume; `.xlsx` with a summary sheet + one sheet per product, numbers as numbers; "Entered by" shows each day's author |
 | F12 | Second member of the org, second browser                    | Sees the same data live; a non-member gets `not_a_member`        |
 | F13 | Untick "Fuel" on the org in `/app/admin`                  | Fuel leaves the sidebar; `/app/<org>/fuel` redirects to `/app/<org>`; `fuel.*` throw `module_disabled` |
+| F14 | Open `/app/<org>` (or switch to the org) with Fuel on, then off | On: lands on `/app/<org>/fuel`, no Dashboard link in the sidebar, Back doesn't loop. Off: the dashboard and its link are back |
 
 ## Level 4 — Uploads (5 min)
 

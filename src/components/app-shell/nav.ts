@@ -17,6 +17,8 @@ export type NavLeaf = {
   adminOnly?: boolean
   /** Hidden unless the super admin enabled this tool on the current org. */
   module?: ModuleKey
+  /** Hidden when this tool is on: its page is the org's home instead. */
+  replacedBy?: ModuleKey
 }
 
 export type NavGroup = {
@@ -35,6 +37,7 @@ export function getNavGroups(): Array<NavGroup> {
           titleKey: 'items.dashboard',
           to: '/app/$orgSlug',
           icon: LayoutDashboard,
+          replacedBy: 'fuel',
         },
         {
           titleKey: 'items.fuel',
