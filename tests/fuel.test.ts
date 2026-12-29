@@ -343,6 +343,31 @@ describe('ledger', () => {
       assert.equal(day(36_000)[1].stockGap, 2_000) // upwards too
     })
 
+    test('a corrected stock leaves unknown sales unknown', () => {
+      const [first, second] = computeLedger(
+        [
+          {
+            date: '2026-09-01',
+            fixStock: 13_567,
+            fixPmp: 15_874,
+            deliveries: [],
+          },
+          {
+            date: '2026-09-02',
+            fixStock: 16_365,
+            stockOnly: true,
+            deliveries: [],
+          },
+        ],
+        '2026-09-02',
+      )
+      assert.equal(first.sold, null) // not 13 567 − 16 365
+      assert.equal(second.openStock, 16_365)
+      assert.equal(second.openPmp, 15_874)
+      assert.ok(second.corrected)
+      assert.equal(second.stockGap, null)
+    })
+
     test('a missed morning costs one day, not the rest of the chain', () => {
       const rows = computeLedger(
         [

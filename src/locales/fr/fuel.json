@@ -41,6 +41,7 @@
     "fix": "Corriger stock / PMP",
     "fixHint": "Corrige le stock sans toucher aux ventes d'hier.",
     "corrected": "Corrigé {{gap}} L",
+    "correctedNoGap": "Corrigé",
     "undoCorrection": "Annuler la correction",
     "pmpFixed": "PMP corrigé",
     "negative": "Stock négatif"
@@ -138,8 +139,6 @@
     "generic": "Enregistrement impossible",
     "module_disabled": "L'outil Carburant est désactivé pour cette organisation",
     "sold_exceeds_available": "Plus que le stock dispo ce jour-là : ajoutez d'abord la livraison manquante",
-    "next_pmp_fixed": "Le lendemain a un PMP corrigé : modifiez-le en mode Stock jauge",
-    "sold_unknown": "Ventes d'hier inconnues : saisissez-les d'abord en mode Ventes, puis corrigez le stock",
-    "stock_corrected": "Le stock du lendemain a été corrigé : annulez d'abord cette correction"
+    "next_pmp_fixed": "Le lendemain a un PMP corrigé : modifiez-le en mode Stock jauge"
   }
 }
